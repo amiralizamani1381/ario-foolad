@@ -24,7 +24,7 @@ function HeroPicture() {
 export function Hero() {
   return (
     <>
-      <section className="relative h-[calc(100vh-96px)] min-h-[600px] overflow-hidden m:h-[calc(100svh-68px)] m:max-h-[700px] m:min-h-[520px]">
+      <section className="relative h-[calc(100vh-96px)] min-h-[600px] overflow-hidden m:h-[calc(100svh-68px-var(--bar,0px))] m:max-h-[700px] m:min-h-[520px]">
         <HeroPicture />
         <div className="absolute inset-0 hidden bg-[linear-gradient(rgba(8,9,11,.72),rgba(8,9,11,.82)_35%,rgba(8,9,11,.82)_68%,rgba(8,9,11,.45)_88%,#08090B)] m:block" />
         <div className="absolute inset-y-0 right-[72px] flex w-[min(580px,40vw)] flex-col items-center justify-center text-center m:relative m:inset-auto m:h-full m:w-full m:px-4 m:pt-2 m:pb-6 m:[text-shadow:0_2px_14px_rgba(0,0,0,.7)]">

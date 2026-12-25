@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   robots: SITE.indexable ? undefined : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: '#08090B' };
+export const viewport: Viewport = { themeColor: '#08090B', viewportFit: 'cover' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

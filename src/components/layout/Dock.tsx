@@ -27,7 +27,7 @@ export function DockRail() {
   return <div ref={ref} className={cn('dockrail', stuck && 'stuck')}><Buttons /></div>;
 }
 
-/** موبایل: شناور و پیش از فوتر می‌ایستد */
+/** موبایل: نوار ثابت پایین صفحه */
 export function DockFab() {
   return <div className="fabrail"><Buttons className="fab" /></div>;
 }
