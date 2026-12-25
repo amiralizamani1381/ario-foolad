@@ -412,7 +412,7 @@ def build(m, view='home', art=0):
     lock = '' if m else ' data-locked="true"'
     out = [loader(m)]
     rnd = 'display:inline-flex;align-items:center;justify-content:center;height:44px;border:1px solid var(--line);border-radius:999px;box-sizing:border-box'
-    brand = f'<a href="@home" style="display:flex;align-items:center;gap:{8 if m else 12}px">{logo(40 if m else 58)}<span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-weight:800;font-size:{14 if m else 17}px">آریو فولاد خاورمیانه</span><span dir="ltr" style="font-size:{10 if m else 11}px;color:var(--muted);text-align:right">Ario Foolad Middle East</span></span></a>'
+    brand = f'<a href="@home" style="display:flex;align-items:center;gap:{8 if m else 12}px">{logo(40 if m else 58)}<span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-weight:800;font-size:{14 if m else 17}px">آریو فولاد خاورمیانه</span><span dir="ltr" style="font-size:{10 if m else 11}px;color:var(--muted);text-align:center">Ario Foolad Khavarmianeh</span></span></a>'
     bar = 'position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;background:rgba(8,9,11,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)'
     if m:
         burger = '<svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="curl" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"/><path d="M7 16 27 16"/></svg>'
@@ -424,11 +424,11 @@ def build(m, view='home', art=0):
         out.append(f'<header id="top" style="{bar};height:96px;padding:0 {px}px">{brand}<nav class="nav" style="display:flex;gap:34px;font-size:16px;font-weight:600;margin-top:16px">{nav}</nav><div style="display:flex;align-items:center;gap:10px"><a class="pill" href="tel:02177913030" style="{rnd};gap:10px;padding:0 18px;font-size:15px"><span dir="ltr">۰۲۱-۷۷۹۱۳۰۳۰</span>{ic(PHONE, 18, "var(--primary)")}</a>{ext("english", "pill en ltr", "English website", ic(GLOBE, 17) + "<span>EN</span>", rnd + ";gap:8px;padding:0 16px;font-size:13px;font-weight:700")}</div></header>')
 
     # ---------- هیرو ----------
-    name = f'<div style="display:flex;align-items:center;justify-content:center;gap:{14 if m else 30}px">{logo(92 if m else 170, "hero", "herologo")}<div style="display:flex;flex-direction:column;align-items:center"><h1 style="margin:0;font-size:{25 if m else 39}px;font-weight:800;line-height:1.5;white-space:nowrap">آریو فولاد خاورمیانه</h1><div dir="ltr" style="font-size:{14 if m else 22}px;font-weight:700">Ario Foolad Middle East</div></div></div>'
+    name = f'<div style="display:flex;align-items:center;justify-content:center;gap:{14 if m else 30}px">{logo(92 if m else 170, "hero", "herologo")}<div style="display:flex;flex-direction:column;align-items:center"><h1 style="margin:0;font-size:{25 if m else 39}px;font-weight:800;line-height:1.5;white-space:nowrap">آریو فولاد خاورمیانه</h1><div dir="ltr" style="font-size:{14 if m else 22}px;font-weight:700">Ario Foolad Khavarmianeh</div></div></div>'
     head = f'<p style="margin:{22 if m else 44}px 0 0;font-size:{19 if m else 30}px;font-weight:700">تولید و تامین کننده انواع محصولات فولادی</p><p style="margin:{6 if m else 10}px 0 0;max-width:500px;text-wrap:balance;font-size:{14 if m else 18}px;color:var(--muted);line-height:2">آریو فولاد با سال ها تجربه در حوزه تامین و عرضه محصولات فولادی همراه صنعتگران ایران</p><div style="display:flex;gap:12px;margin-top:{20 if m else 34}px">{btn("مشاهده محصولات", "primary")}{btn("درباره ما", "ghost", "@about")}</div>'
     alt = 'تیرآهن، پروفیل، میلگرد و شمش فولادی آریو فولاد'
     if m:
-        brandblock = f'<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="margin:-24px 0 8px">{logo(122, "hero", "herologo")}</div><h1 style="margin:6px 0 0;font-size:28px;font-weight:800;line-height:1.5;white-space:nowrap">آریو فولاد خاورمیانه</h1><div dir="ltr" style="display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)"><i style="width:22px;height:1px;background:var(--primary)"></i>Ario Foolad Middle East<i style="width:22px;height:1px;background:var(--primary)"></i></div></div>'
+        brandblock = f'<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="margin:-24px 0 8px">{logo(122, "hero", "herologo")}</div><h1 style="margin:6px 0 0;font-size:28px;font-weight:800;line-height:1.5;white-space:nowrap">آریو فولاد خاورمیانه</h1><div dir="ltr" style="display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)"><i style="width:22px;height:1px;background:var(--primary)"></i>Ario Foolad Khavarmianeh<i style="width:22px;height:1px;background:var(--primary)"></i></div></div>'
         shade = 'position:absolute;inset:0;background:linear-gradient(rgba(8,9,11,.72),rgba(8,9,11,.82) 35%,rgba(8,9,11,.82) 68%,rgba(8,9,11,.45) 88%,#08090B)'
         words = f'<div><p style="margin:0;font-size:20px;font-weight:800;line-height:1.8;text-wrap:balance">تولید و تامین کننده انواع محصولات فولادی</p><p style="margin:6px auto 0;max-width:320px;text-wrap:balance;font-size:13.5px;color:#E3E5E9;line-height:2">آریو فولاد با سال ها تجربه در حوزه تامین و عرضه محصولات فولادی همراه صنعتگران ایران</p></div>'
         acts = f'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px">{btn("مشاهده محصولات", "primary")}{btn("درباره ما", "ghost", "@about")}</div>'
@@ -450,8 +450,9 @@ def build(m, view='home', art=0):
     # ---------- محصولات ----------
     suf = '-mobile' if m else '-desktop'
     cards = ''
-    for n, f, al in PRODUCTS:
-        cards += f'<a href="@products" class="ring"><span class="in">{img(f + suf, al, "width:100%;aspect-ratio:" + ("1/1" if m else "4/5") + ";object-fit:cover")}<span style="position:absolute;inset:auto 0 0 0;padding:{"34px 12px 10px" if m else "64px 24px 20px"};background:linear-gradient(transparent,rgba(8,9,11,0.96));display:flex;justify-content:space-between;align-items:center"><span class="pname" style="font-size:{15 if m else 21}px;font-weight:800">{n}</span><span style="color:var(--primary);display:flex">{ic(ARROW, 20)}</span></span></span></a>'
+    for i, c in enumerate(CATS):  # میلگرد، شمش، آهن اسفنجی، پروفیل؛ هر کارت به صفحه‌ی خودش
+        n, f, al = PRODUCTS[c['product']]
+        cards += f'<a href="@product{i}" class="ring"><span class="in">{img(f + suf, al, "width:100%;aspect-ratio:" + ("1/1" if m else "4/5") + ";object-fit:cover")}<span style="position:absolute;inset:auto 0 0 0;padding:{"34px 12px 10px" if m else "64px 24px 20px"};background:linear-gradient(transparent,rgba(8,9,11,0.96));display:flex;justify-content:space-between;align-items:center"><span class="pname" style="font-size:{15 if m else 21}px;font-weight:800">{n}</span><span style="color:var(--primary);display:flex">{ic(ARROW, 20)}</span></span></span></a>'
     prod_head = title("محصولات", "مشاهده همه محصولات").replace('href="#top"', 'href="@products"')
     prod_more = below("مشاهده همه محصولات").replace('href="#top"', 'href="@products"')
     out.append(f'<section id="products" style="{sec}">{prod_head}<div class="{"prods" if m else ""}" style="display:grid;grid-template-columns:repeat({2 if m else 4},minmax(0,1fr));gap:{12 if m else 20}px">{cards}</div>{prod_more}</section>')
@@ -556,7 +557,7 @@ SEO = {'Main': (f'{SITE} | تولید و تامین محصولات فولادی'
        'Trade': (f'بازرگانی داخلی و خارجی فولاد | {SITE}', 'تأمین، ارسال داخلی و صادرات محصولات فولادی توسط آریو فولاد خاورمیانه.'),
        'About': (f'درباره {SITE}', ABOUT_TEXT[:155].rsplit(' ', 1)[0]),
        'Contact': (f'ارتباط با ما | {SITE}', f'نشانی: {ADDRESS}. تلفن: ۰۲۱-۷۷۹۱۳۰۳۰ و ۰۲۱-۷۷۹۱۸۰۹۰.')}
-ORG = {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "alternateName": "Ario Foolad Middle East", "email": "ariofoolad.co@gmail.com",
+ORG = {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "alternateName": "Ario Foolad Khavarmianeh", "email": "ariofoolad.co@gmail.com",
        "telephone": ["+982177913030", "+982177918090"], "address": {"@type": "PostalAddress", "addressCountry": "IR", "addressLocality": "تهران", "streetAddress": ADDRESS}}
 
 

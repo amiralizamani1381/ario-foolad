@@ -23,15 +23,16 @@ ADMIN_CSS = '''
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .check{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:14px;cursor:pointer}.check input{width:20px;height:20px;accent-color:#D2401A}
 .toast{position:fixed;left:24px;bottom:24px;z-index:60;padding:12px 20px;border-radius:14px;background:#163524;color:#B7F5D0;font-weight:700;opacity:0;visibility:hidden;translate:0 10px;transition:.25s}.toast.on{opacity:1;visibility:visible;translate:0 0}
-.main *{min-width:0}.apanel{display:none}.ptbl{min-width:860px}.ptbl .in{padding:9px 10px}.ptbl td{vertical-align:middle;font-size:14px}.ptbl tr.off .price{opacity:.45}
+.main *{min-width:0}.apanel{display:none}.ptbl{min-width:880px}.ptbl .in{padding:9px 10px}.ptbl td{vertical-align:middle;font-size:14px}.ptbl tr.off .price{opacity:.45}
 .ptbl details{font-size:12px;color:var(--muted)}.ptbl summary{cursor:pointer;color:var(--primary-hover)}.ptbl details span{display:block;white-space:nowrap}
 .sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;position:relative}.sw input{position:absolute;opacity:0;width:1px;height:1px}
 .sw span{width:48px;height:28px;border-radius:999px;background:#3A3D44;position:relative;transition:background-color .25s;flex:none}.sw span:after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:translate .25s}
 .sw input:checked+span{background:#22A06B}.sw input:checked+span:after{translate:-20px 0}.sw input:focus-visible+span{outline:2px solid var(--primary);outline-offset:2px}
 .sw em{font-style:normal;font-size:12.5px;font-weight:700;color:#FF8F80;white-space:nowrap}.sw em:after{content:"ناموجود"}.sw input:checked~em{color:#6FE0A0}.sw input:checked~em:after{content:"موجود"}
+.fac{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;background:rgba(255,255,255,.015)}
 .scroll{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;min-width:520px}.tbl th{text-align:right;font-size:13px;color:var(--muted);padding:8px}.tbl td{padding:8px;border-top:1px solid var(--line)}
 .login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(50% 50% at 50% 0,rgba(210,64,26,.28),transparent)}
-@media (max-width:820px){.adm{flex-direction:column}.side{width:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;border-left:0;border-bottom:1px solid var(--line)}.side a{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:8px 2px;font-size:11.5px;line-height:1.5}.side .brand,.side .ceo,.side a.out{display:none}.main{padding:18px 14px 40px}.tbl{min-width:0;display:block}.tbl thead{display:none}.tbl tbody,.tbl tr,.tbl td{display:block}.tbl tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line)}.tbl td[data-l]:before{content:attr(data-l);display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}.tbl tr:first-child{border-top:0}.tbl td{padding:0;border:0}.tbl td:last-child{justify-self:end;align-self:end}}
+@media (max-width:820px){.ptbl{min-width:0}.fac{padding:10px}.adm{flex-direction:column}.side{width:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;border-left:0;border-bottom:1px solid var(--line)}.side a{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:8px 2px;font-size:11.5px;line-height:1.5}.side .brand,.side .ceo,.side a.out{display:none}.main{padding:18px 14px 40px}.tbl{min-width:0;display:block}.tbl thead{display:none}.tbl tbody,.tbl tr,.tbl td{display:block}.tbl tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line)}.tbl td[data-l]:before{content:attr(data-l);display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}.tbl tr:first-child{border-top:0}.tbl td{padding:0;border:0}.tbl td:last-child{justify-self:end;align-self:end}}
 '''
 
 I_HOME = '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'
@@ -129,33 +130,44 @@ def switch(on):
 
 
 def price_row(r=None):
-    r = r or {'factory': '', 'grade': '', 'size': '', 'price': '', 'prev': 0, 'available': True}
-    prev = r['prev'] or 0
-    def cell(label, cls, value, extra=''):
-        return f'<td data-l="{label}"><input class="in {cls}" aria-label="{label}" value="{value}"{extra}></td>'
-    hist = (f'<details><summary>تاریخچه</summary><span>{fa_date(r["date"])}: {money(r["price"])}</span><span>{fa_date(r["prevDate"])}: {money(prev)}</span></details>') if prev else ''
-    return (f'<tr data-prev="{prev}">{cell("کارخانه", "", r["factory"])}{cell("نوع", "", r["grade"])}{cell("سایز", "", r["size"])}'
-            f'{cell("قیمت (تومان)", "price", money(r["price"]) if r["price"] else "", " inputmode=numeric")}'
-            f'<td data-l="قیمت قبلی"><span class="prev">{money(prev) if prev else "—"}</span>{hist}</td><td data-l="تغییر"><span class="cg">{change(r["price"], prev) if prev else "—"}</span></td>'
-            f'<td data-l="موجودی">{switch(r["available"])}</td><td><button type="button" class="b s d" data-del>حذف</button></td></tr>')
+    r = r or {'grade': '', 'size': '', 'irr': '', 'usd': '', 'irrPrev': 0, 'usdPrev': 0, 'available': True}
+    cell = lambda label, cls, value, extra='': f'<td data-l="{label}"><input class="in {cls}" aria-label="{label}" value="{value}"{extra}></td>'
+    prevs, changes = '', ''
+    for cur, t, _ in CURRENCIES:
+        prev = r[cur + 'Prev'] or 0
+        prevs += f'<span style="display:block;white-space:nowrap">{t}: {money(prev, cur) if prev else "—"}</span>'
+        changes += f'<span class="cg" data-k="{cur}" style="display:block;white-space:nowrap">{t}: {change(r[cur], prev) if prev else "—"}</span>'
+    if r.get('irrPrev'):
+        prevs += f'<details><summary>تاریخچه</summary><span>{fa_date(r["date"])}: {money(r["irr"])}</span><span>{fa_date(r["prevDate"])}: {money(r["irrPrev"])}</span></details>'
+    return (f'<tr data-irr="{r["irrPrev"] or 0}" data-usd="{r["usdPrev"] or 0}">{cell("نوع", "grade", r["grade"])}{cell("سایز", "size", r["size"])}'
+            f'{cell("قیمت ریالی", "price irr", money(r["irr"]) if r["irr"] else "", " inputmode=numeric")}{cell("قیمت دلاری", "price usd", money(r["usd"], "usd") if r["usd"] else "", " inputmode=decimal")}'
+            f'<td data-l="قیمت قبلی">{prevs}</td><td data-l="تغییر">{changes}</td><td data-l="موجودی">{switch(r["available"])}</td><td><button type="button" class="b s d" data-del>حذف</button></td></tr>')
+
+
+def factory_block(fac=None):
+    fac = fac or {'name': '', 'rows': [None]}
+    head = ''.join(f'<th>{t}</th>' for t in ('نوع', 'سایز', 'قیمت ریالی', 'قیمت دلاری', 'قیمت قبلی', 'تغییر', 'موجودی', ''))
+    return (f'<div class="fac"><div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:8px"><label class="f" style="flex:1;max-width:360px">نام کارخانه<input class="in fname" value="{fac["name"]}" placeholder="مثلاً: ذوب آهن"></label>'
+            f'<button type="button" class="b s d" data-delfac>حذف کارخانه</button></div><div class="scroll"><table class="tbl ptbl"><thead><tr>{head}</tr></thead><tbody>{"".join(price_row(r) for r in fac["rows"])}</tbody></table></div>'
+            f'<button type="button" class="b s" data-addrow style="margin-top:10px">{ic(I_PLUS, 16)}ردیف جدید</button></div>')
 
 
 def admin_prices():
     radios = ''.join(f'<input type="radio" name="atab" id="at-{c["key"]}" class="ptr"{" checked" if i == 0 else ""}>' for i, c in enumerate(CATS))
     labels = ''.join(f'<label for="at-{c["key"]}">{c["name"]}</label>' for c in CATS)
-    head = ''.join(f'<th>{t}</th>' for t in ('کارخانه', 'نوع', 'سایز', 'قیمت امروز (تومان)', 'قیمت قبلی', 'تغییر', 'موجودی', ''))
     panels = ''
     for c in CATS:
-        panels += (f'<section class="card apanel" id="ap-{c["key"]}"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0;font-size:18px">قیمت‌های {c["name"]}</h2>'
+        panels += (f'<section class="card apanel" id="ap-{c["key"]}"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><h2 style="margin:0;font-size:18px">قیمت‌های {c["name"]}</h2>'
                    f'<span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="b s" data-rename>تغییر نام دسته</button><button type="button" class="b s d" data-delcat>حذف دسته</button></span></div>'
-                   f'<div class="scroll"><table class="tbl ptbl"><thead><tr>{head}</tr></thead><tbody>{"".join(price_row(r) for r in c["rows"])}</tbody></table></div>'
-                   f'<button type="button" class="b s" data-addrow style="margin-top:12px">{ic(I_PLUS, 16)}ردیف جدید</button></section>')
+                   f'<p style="margin:0 0 14px;font-size:13px;color:var(--muted)">نام کارخانه را یک بار بنویسید و سایزها را زیرش وارد کنید. با زدن Enter ردیف بعدی باز می‌شود.</p>'
+                   f'<div class="facs">{"".join(factory_block(f) for f in c["factories"])}</div><button type="button" class="b p" data-addfac>{ic(I_PLUS, 16)}کارخانه‌ی جدید</button></section>')
     excel = (f'<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-size:18px">بارگذاری از اکسل</h2>'
-             f'<p style="margin:0;font-size:13px;color:var(--muted)">۱) فایل نمونه را بگیرید. ۲) در اکسل پر کنید. ۳) همین‌جا بارگذاری کنید؛ ردیف‌ها در دسته‌ی باز اضافه می‌شوند و تا «ذخیره» نزنید در سایت دیده نمی‌شوند.</p>'
+             f'<p style="margin:0;font-size:13px;color:var(--muted)">۱) فایل نمونه را بگیرید. ۲) در اکسل پر کنید. ۳) همین‌جا بارگذاری کنید؛ ردیف‌ها زیر کارخانه‌ی خودشان در دسته‌ی باز اضافه می‌شوند.</p>'
              f'<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="b" data-sample>دریافت فایل نمونه</button><label class="b p">{ic(I_UP, 18)}انتخاب فایل اکسل<input type="file" id="excel" accept=".xlsx,.csv" style="position:absolute;opacity:0;width:1px;height:1px"></label></div></section>')
     body = (f'{excel}<div class="ptabs">{radios}<div class="plabels">{labels}<button type="button" class="b s" data-addcat>{ic(I_PLUS, 15)}دسته‌ی جدید</button></div>{panels}</div>'
-            f'<template id="newrow">{price_row()}</template><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">{save("ذخیره‌ی قیمت‌ها")}<span style="font-size:13px;color:var(--muted)">تاریخ و درصد تغییر خودکار ثبت می‌شود.</span></div>{price_note()}')
-    return shell('AdminPrices', 'لیست قیمت', 'دسته را انتخاب کنید و مستقیم در جدول بنویسید', body)
+            f'<template id="newrow"><table><tbody>{price_row()}</tbody></table></template><template id="newfac">{factory_block()}</template>'
+            f'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">{save("ذخیره‌ی قیمت‌ها")}<span style="font-size:13px;color:var(--muted)">تاریخ و درصد تغییر خودکار ثبت می‌شود.</span></div>{price_note()}')
+    return shell('AdminPrices', 'لیست قیمت', 'دسته را انتخاب کنید، بعد قیمت‌ها را زیر هر کارخانه بنویسید', body)
 
 
 def admin_pages():
@@ -185,27 +197,34 @@ ADMIN = [('AdminLogin', 'پنل - ورود', admin_login), ('AdminHome', 'پنل
          ('AdminPages', 'پنل - متن صفحه‌ها', admin_pages), ('AdminUsers', 'پنل - ادمین‌ها', admin_users), ('AdminSettings', 'پنل - تنظیمات', admin_settings)]
 ADMIN_JS = '''<script>
 var FD='۰۱۲۳۴۵۶۷۸۹';
-function num(v){return parseInt(v.replace(/[۰-۹]/g,function(d){return FD.indexOf(d)}).replace(/[^0-9]/g,''),10)||0}
+function num(v){return parseFloat(v.replace(/[۰-۹]/g,function(d){return FD.indexOf(d)}).replace('٫','.').replace(/[^0-9.]/g,''))||0}
 function fa(s){return String(s).replace(/[0-9]/g,function(d){return FD[d]}).replace(/,/g,'٬').replace('.','٫')}
-function calc(tr){var p=num(tr.querySelector('.price').value),o=+tr.dataset.prev,c=tr.querySelector('.cg');
-if(!p||!o){c.textContent='—';return}var d=(p-o)/o*100;c.innerHTML=d===0?'<span class="chg same">بدون تغییر</span>':'<span class="chg '+(d>0?'up':'down')+'">'+(d>0?'▲ ':'▼ ')+fa(Math.abs(d).toFixed(1))+'٪</span>'}
+function calc(tr){[['irr','ریالی'],['usd','دلاری']].forEach(function(k){var p=num(tr.querySelector('.price.'+k[0]).value),o=+tr.dataset[k[0]],c=tr.querySelector('.cg[data-k='+k[0]+']'),h='—';
+if(p&&o){var d=(p-o)/o*100;h=d===0?'<span class="chg same">بدون تغییر</span>':'<span class="chg '+(d>0?'up':'down')+'">'+(d>0?'▲ ':'▼ ')+fa(Math.abs(d).toFixed(1))+'٪</span>'}c.innerHTML=k[1]+': '+h})}
 function panel(){var r=document.querySelector('[name=atab]:checked');return r&&document.getElementById(r.id.replace('at-','ap-'))}
-function addRow(vals){var tr=document.getElementById('newrow').content.querySelector('tr').cloneNode(true);panel().querySelector('tbody').appendChild(tr);
-if(vals)[].forEach.call(tr.querySelectorAll('input.in'),function(i,n){i.value=vals[n]||''})}
+function newRow(){return document.getElementById('newrow').content.querySelector('tr').cloneNode(true)}
+function newFac(name){var f=document.getElementById('newfac').content.querySelector('.fac').cloneNode(true);f.querySelector('.fname').value=name||'';panel().querySelector('.facs').appendChild(f);return f}
+function importRow(v){var f=[].filter.call(panel().querySelectorAll('.fac'),function(x){return x.querySelector('.fname').value.trim()===v[0].trim()})[0];
+if(!f){f=newFac(v[0].trim());f.querySelector('tbody').innerHTML=''}var tr=newRow();f.querySelector('tbody').appendChild(tr);
+[].forEach.call(tr.querySelectorAll('input.in'),function(i,n){i.value=v[n+1]||''});calc(tr)}
 addEventListener('input',function(e){if(e.target.classList.contains('price'))calc(e.target.closest('tr'))});
+addEventListener('keydown',function(e){var tr=e.key==='Enter'&&e.target.matches('tr input.in')&&e.target.closest('tr');if(!tr)return;e.preventDefault();
+var n=newRow();tr.after(n);n.querySelector('.grade').value=tr.querySelector('.grade').value;n.querySelector('.size').focus()});
 addEventListener('change',function(e){var t=e.target;
-if(t.classList.contains('price')){var n=num(t.value);if(n)t.value=fa(n.toLocaleString('en-US'))}
+if(t.classList.contains('price')){var n=num(t.value);if(n)t.value=fa(n.toLocaleString('en-US',{maximumFractionDigits:2}))}
 if(t.classList.contains('avail'))t.closest('tr').classList.toggle('off',!t.checked);
 if(t.id==='excel'&&t.files[0]){var f=t.files[0];if(!/[.]csv$/i.test(f.name)){alert('فعلاً فقط فایل CSV خوانده می‌شود؛ خواندن مستقیم اکسل به‌زودی.');t.value='';return}
-var rd=new FileReader();rd.onload=function(){rd.result.split(/\\r?\\n/).slice(1).filter(Boolean).forEach(function(l){addRow(l.split(/[,;\\t]/))});t.value=''};rd.readAsText(f)}});
+var rd=new FileReader();rd.onload=function(){rd.result.split(/\\r?\\n/).slice(1).filter(Boolean).forEach(function(l){importRow(l.split(/[,;\\t]/))});t.value=''};rd.readAsText(f)}});
 addEventListener('click',function(e){
-if(e.target.closest('[data-addrow]'))addRow();
-if(e.target.closest('[data-sample]')){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeffکارخانه,نوع,سایز,قیمت\\n'],{type:'text/csv'}));a.download='price-sample.csv';a.click()}
+var add=e.target.closest('[data-addrow]');if(add){var r0=newRow();add.closest('.fac').querySelector('tbody').appendChild(r0);r0.querySelector('.grade').focus()}
+if(e.target.closest('[data-addfac]'))newFac().querySelector('.fname').focus();
+var df=e.target.closest('[data-delfac]');if(df&&confirm('این کارخانه و همه‌ی ردیف‌هایش حذف شود؟'))df.closest('.fac').remove();
+if(e.target.closest('[data-sample]')){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeffکارخانه,نوع,سایز,قیمت ریالی,قیمت دلاری\\n'],{type:'text/csv'}));a.download='price-sample.csv';a.click()}
 if(e.target.closest('[data-addcat]')){var name=(prompt('نام دسته‌ی جدید را بنویسید')||'').trim();if(!name)return;
 var k='n'+Date.now(),w=document.querySelector('.ptabs'),lb=w.querySelector('.plabels');
 var r=document.createElement('input');r.type='radio';r.name='atab';r.id='at-'+k;r.className='ptr';w.insertBefore(r,lb);
 var l=document.createElement('label');l.htmlFor=r.id;l.textContent=name;lb.insertBefore(l,lb.querySelector('[data-addcat]'));
-var p=w.querySelector('.apanel').cloneNode(true);p.id='ap-'+k;p.querySelector('h2').textContent='قیمت‌های '+name;p.querySelector('tbody').innerHTML='';w.appendChild(p);r.checked=true;show()}
+var p=w.querySelector('.apanel').cloneNode(true);p.id='ap-'+k;p.querySelector('h2').textContent='قیمت‌های '+name;p.querySelector('.facs').innerHTML='';w.appendChild(p);r.checked=true;show();newFac()}
 if(e.target.closest('[data-rename]')){var r2=document.querySelector('[name=atab]:checked'),l2=document.querySelector('label[for="'+r2.id+'"]'),nn=(prompt('نام تازه‌ی دسته',l2.textContent)||'').trim();if(nn){l2.textContent=nn;panel().querySelector('h2').textContent='قیمت‌های '+nn}}
 if(e.target.closest('[data-delcat]')&&confirm('این دسته و همه‌ی قیمت‌هایش حذف شود؟')){var r3=document.querySelector('[name=atab]:checked');document.querySelector('label[for="'+r3.id+'"]').remove();panel().remove();r3.remove();var f2=document.querySelector('[name=atab]');if(f2){f2.checked=true;show()}}
 });
