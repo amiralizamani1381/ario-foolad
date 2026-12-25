@@ -8,7 +8,7 @@ export function Crumbs({ items }: { items: { label: string; href?: string }[] })
       {items.map((item) => (
         <Fragment key={item.label}>
           <span className="text-(--primary)">/</span>
-          {item.href ? <Link href={item.href}>{item.label}</Link> : <span className="text-(--text)">{item.label}</span>}
+          {item.href ? <Link href={item.href}>{item.label}</Link> : <span className="text-xs text-(--text)">{item.label}</span>}
         </Fragment>
       ))}
     </nav>

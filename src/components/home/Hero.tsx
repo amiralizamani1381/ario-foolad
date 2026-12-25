@@ -11,7 +11,7 @@ const FADE = 'linear-gradient(90deg,#000 68%,transparent),linear-gradient(transp
 // عکس جداگانه برای موبایل و دسکتاپ
 function HeroPicture() {
   const shared = { alt: ALT, sizes: '100vw', fetchPriority: 'high' as const, loading: 'eager' as const };
-  const { props: { srcSet: mobile } } = getImageProps({ ...shared, src: '/images/ario-hero-mobile.webp', width: 800, height: 780 });
+  const { props: { srcSet: mobile } } = getImageProps({ ...shared, src: '/images/ario-hero-mobile.webp', width: 800, height: 780, quality: 50 });
   const { props } = getImageProps({ ...shared, src: '/images/ario-hero-desktop.webp', width: 1536, height: 1024 });
   return (
     <picture>

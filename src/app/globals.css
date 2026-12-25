@@ -97,6 +97,11 @@ button.pill,button.plain{font:inherit;color:inherit;cursor:pointer;background:tr
 .dockrail{position:sticky;top:106px;height:74px;margin-top:-74px;z-index:30;pointer-events:none}
 .dock{display:flex;gap:10px}.dockrail .dock{position:absolute;left:28px;top:0;pointer-events:auto}
 .dock>*{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid var(--line);border-radius:999px;background:rgba(8,9,11,.88);padding:0}
+.dock>*{transition:translate .25s,background-color .25s,border-color .25s,box-shadow .25s,color .25s}
+.dock>* svg{transition:scale .25s,rotate .25s}
+.dock>*:hover,.dock>*:focus-visible{translate:0 -4px;background:var(--primary);border-color:var(--primary);color:var(--on-primary);box-shadow:0 10px 24px -6px var(--primary)}
+.dock>*:hover svg,.dock>*:focus-visible svg{scale:1.15;rotate:-8deg}
+.dock>*:active{translate:0;scale:.94}
 .dockrail .dock:before{content:"";position:absolute;inset:-6px -9px;z-index:-1;border-radius:999px;background:rgba(8,9,11,.94);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.55);opacity:0;transition:opacity .25s}.dockrail.stuck .dock:before{opacity:1}
 img{color:transparent;font-size:0}
 .btn.sm{height:40px;padding:0 16px;font-size:13px;gap:8px}

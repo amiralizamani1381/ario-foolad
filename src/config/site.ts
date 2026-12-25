@@ -3,5 +3,5 @@ export const SITE = {
   name: 'آریو فولاد خاورمیانه',
   nameEn: 'Ario Foolad Khavarmianeh',
   // تا وقتی دامنه وصل نشده، گوگل سایت را فهرست نکند
-  indexable: false,
+  indexable: process.env.SITE_INDEXABLE === 'true',
 } as const;

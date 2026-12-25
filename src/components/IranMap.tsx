@@ -1,4 +1,5 @@
-import { IRAN_DOTS, IRAN_OUTLINE } from '@/content/iran';
+// مرز و نقطه‌ها در یک فایل جدا هستند تا صفحه سبک بماند و مرورگر آن را نگه دارد
+const SHAPE = '/images/iran.svg';
 
 const HUB = [476, 429];
 const CITIES = [[192, 273], [291, 457], [366, 562], [748, 350], [934, 425], [604, 663], [334, 678], [505, 787], [725, 811], [687, 907], [895, 736], [1020, 1060]];
@@ -20,9 +21,9 @@ export function IranMap({ domestic, label, id }: { domestic: boolean; label: str
           <stop offset="0" stopColor="var(--primary)" stopOpacity="0.42" /><stop offset="1" stopColor="var(--primary)" stopOpacity="0.04" />
         </radialGradient>
       </defs>
-      <path d={IRAN_OUTLINE} strokeWidth="30" stroke="var(--primary)" strokeOpacity="0.14" />
-      <path d={IRAN_OUTLINE} fill={`url(#${id})`} strokeWidth="7" stroke="var(--primary-hover)" />
-      <path className="dots" d={IRAN_DOTS} strokeWidth="10" />
+      <use href={`${SHAPE}#outline`} strokeWidth="30" stroke="var(--primary)" strokeOpacity="0.14" />
+      <use href={`${SHAPE}#outline`} fill={`url(#${id})`} strokeWidth="7" stroke="var(--primary-hover)" />
+      <use className="dots" href={`${SHAPE}#dots`} strokeWidth="10" />
       {targets.map((t, i) => (
         <g key={t.join()}>
           <path d={arc(HUB, t, domestic ? 0.2 : 0.26)} strokeWidth="4" stroke="var(--primary-hover)" strokeOpacity="0.5" />

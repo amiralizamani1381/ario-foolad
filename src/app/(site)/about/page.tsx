@@ -12,8 +12,8 @@ export const metadata: Metadata = { title: 'درباره آریو فولاد خ�
 
 export default async function About() {
   const { about } = await getPages();
-  const shared = { alt: 'محصولات فولادی آریو فولاد', sizes: '100vw', loading: 'eager' as const };
-  const { props: { srcSet: mobile } } = getImageProps({ ...shared, src: '/images/ario-hero-mobile.webp', width: 800, height: 780 });
+  const shared = { alt: 'محصولات فولادی آریو فولاد', sizes: '100vw', loading: 'eager' as const, fetchPriority: 'high' as const };
+  const { props: { srcSet: mobile } } = getImageProps({ ...shared, src: '/images/ario-hero-mobile.webp', width: 800, height: 780, quality: 50 });
   const { props } = getImageProps({ ...shared, src: '/images/ario-hero-desktop.webp', width: 1536, height: 1024 });
   return (
     <>

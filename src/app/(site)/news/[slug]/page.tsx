@@ -31,7 +31,7 @@ export default async function ArticlePage({ params }: PageProps<'/news/[slug]'>)
         <Crumbs items={[{ label: 'اخبار و مقالات', href: '/news' }, { label: article.title }]} />
         <h1 className="mt-4 mb-2 text-[40px] leading-[1.7] font-extrabold text-balance m:text-[23px]">{article.title}</h1>
         <div className="mb-7 flex items-center gap-2.5 text-[13px] text-(--muted) m:mb-[18px]"><i className="h-0.5 w-5 bg-(--primary)" />{faDate(article.date)}</div>
-        <Image src={imageSrc(article.image, 'desktop')} alt={article.alt || `تصویر مقاله: ${article.title}`} width={900} height={900} preload sizes="(max-width:820px) 100vw, 65vw" className="aspect-[21/10] h-auto w-full rounded-3xl border border-(--line) object-cover m:aspect-[4/3] m:rounded-2xl" />
+        <Image src={imageSrc(article.image, 'desktop')} alt={article.alt || `تصویر مقاله: ${article.title}`} width={900} height={900} preload quality={50} sizes="(max-width:820px) 100vw, 65vw" className="aspect-[21/10] h-auto w-full rounded-3xl border border-(--line) object-cover m:aspect-[4/3] m:rounded-2xl" />
         <p className="mt-8 text-[19px] leading-[2.3] font-semibold m:mt-[22px] m:text-[15px]">{article.excerpt}</p>
         <ArticleBody body={article.body} />
       </article>

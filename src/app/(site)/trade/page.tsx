@@ -36,12 +36,12 @@ export default async function Trade({ searchParams }: PageProps<'/trade'>) {
             {steps.map(([title, text], i) => (
               <li key={title} className="flex items-start gap-3.5 border-t border-(--line) py-3.5">
                 <b className="flex size-8 flex-none items-center justify-center rounded-full border-2 border-(--primary) text-sm">{faDigits(i + 1)}</b>
-                <span className="flex flex-col"><span className="text-lg font-extrabold m:text-sm">{title}</span><span className="text-sm text-(--muted) m:text-xs">{text}</span></span>
+                <span className="flex flex-col"><span className="text-lg font-extrabold m:text-sm">{title}</span><span className="text-sm text-(--muted) m:text-[12.5px]">{text}</span></span>
               </li>
             ))}
           </ol>
           <div className="flex flex-wrap gap-2.5"><Button href="/contact">تماس با ما</Button><Button href="/products" kind="ghost">مشاهده محصولات</Button></div>
-          <p className="rounded-xl border border-dashed border-(--line) px-3 py-2 text-[11.5px] text-(--muted)">متن معرفی و مراحل این بخش نمونه است.</p>
+          <p className="rounded-xl border border-dashed border-(--line) px-3 py-2 text-xs text-(--muted)">متن معرفی و مراحل این بخش نمونه است.</p>
         </div>
       </div>
     </>
