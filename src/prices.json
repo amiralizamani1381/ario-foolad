@@ -1,0 +1,286 @@
+[
+ {
+  "key": "rebar",
+  "name": "میلگرد",
+  "product": 2,
+  "gradeLabel": "رده",
+  "rows": [
+   {
+    "factory": "کارخانه‌ی نمونه الف",
+    "grade": "آ۲",
+    "size": "۱۰",
+    "price": 31200,
+    "prev": 30800,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   },
+   {
+    "factory": "کارخانه‌ی نمونه ب",
+    "grade": "آ۲",
+    "size": "۱۲",
+    "price": 30900,
+    "prev": 30900,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   },
+   {
+    "factory": "کارخانه‌ی نمونه الف",
+    "grade": "آ۳",
+    "size": "۱۴",
+    "price": 32500,
+    "prev": 31900,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   },
+   {
+    "factory": "کارخانه‌ی نمونه ب",
+    "grade": "آ۳",
+    "size": "۱۶",
+    "price": 32300,
+    "prev": 32700,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   },
+   {
+    "factory": "کارخانه‌ی نمونه ج",
+    "grade": "آ۳",
+    "size": "۱۸",
+    "price": 32400,
+    "prev": 32400,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": false
+   },
+   {
+    "factory": "کارخانه‌ی نمونه ج",
+    "grade": "آ۴",
+    "size": "۲۰",
+    "price": 33800,
+    "prev": 33100,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   }
+  ]
+ },
+ {
+  "key": "billet",
+  "name": "شمش فولادی",
+  "product": 1,
+  "gradeLabel": "آلیاژ",
+  "rows": [
+   {
+    "factory": "کارخانه‌ی نمونه الف",
+    "grade": "3SP",
+    "size": "۱۵۰×۱۵۰",
+    "price": 27400,
+    "prev": 27000,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   },
+   {
+    "factory": "کارخانه‌ی نمونه ب",
+    "grade": "3SP",
+    "size": "۱۲۵×۱۲۵",
+    "price": 27200,
+    "prev": 27200,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   },
+   {
+    "factory": "کارخانه‌ی نمونه ج",
+    "grade": "5SP",
+    "size": "۱۵۰×۱۵۰",
+    "price": 28100,
+    "prev": 28500,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   }
+  ]
+ },
+ {
+  "key": "sponge",
+  "name": "آهن اسفنجی",
+  "product": 0,
+  "gradeLabel": "نوع",
+  "rows": [
+   {
+    "factory": "کارخانه‌ی نمونه الف",
+    "grade": "گندله‌ی احیاشده",
+    "size": "۶ تا ۱۶",
+    "price": 17800,
+    "prev": 17500,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   },
+   {
+    "factory": "کارخانه‌ی نمونه ب",
+    "grade": "بریکت",
+    "size": "—",
+    "price": 18200,
+    "prev": 18200,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": false
+   }
+  ]
+ },
+ {
+  "key": "profile",
+  "name": "پروفیل",
+  "product": 3,
+  "gradeLabel": "نوع",
+  "rows": [
+   {
+    "factory": "کارخانه‌ی نمونه الف",
+    "grade": "قوطی ساختمانی",
+    "size": "۴۰×۴۰",
+    "price": 36500,
+    "prev": 36000,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   },
+   {
+    "factory": "کارخانه‌ی نمونه ب",
+    "grade": "قوطی ساختمانی",
+    "size": "۵۰×۵۰",
+    "price": 36700,
+    "prev": 36900,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   },
+   {
+    "factory": "کارخانه‌ی نمونه ج",
+    "grade": "قوطی صنعتی",
+    "size": "۶۰×۴۰",
+    "price": 38200,
+    "prev": 38200,
+    "date": [
+     1405,
+     10,
+     4
+    ],
+    "prevDate": [
+     1405,
+     9,
+     27
+    ],
+    "available": true
+   }
+  ]
+ }
+]
