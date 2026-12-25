@@ -1,4 +1,10 @@
 .DS_Store
-__pycache__/
-.vercel
+node_modules/
+.next/
+data/
 .env*
+!.env.example
+.vercel
+__pycache__/
+next-env.d.ts
+*.tsbuildinfo
