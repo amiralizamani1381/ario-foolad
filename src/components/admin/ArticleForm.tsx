@@ -30,7 +30,7 @@ export function ArticleForm({ article }: { article: Article | null }) {
     body.current?.focus();
   };
   const save = async (published: boolean) => {
-    const saved = await send<Article>('/api/admin/articles', 'POST', { ...form, published }, published ? 'مقاله منتشر شد' : 'پیش‌نویس ذخیره شد');
+    const saved = await send<Article>('/api/admin/articles', 'POST', { ...form, id: article?.slug, published }, published ? 'مقاله منتشر شد' : 'پیش‌نویس ذخیره شد');
     if (saved) router.replace('/admin/articles');
   };
 
@@ -40,6 +40,7 @@ export function ArticleForm({ article }: { article: Article | null }) {
         <h2 className="text-lg font-extrabold">عنوان و خلاصه</h2>
         <label className="f">عنوان مقاله<input className="in" value={form.title} placeholder="مثلاً: کاربرد میلگرد در ساختمان" onChange={(e) => set({ title: e.target.value })} /></label>
         <label className="f">خلاصه<textarea className="in" rows={2} value={form.excerpt} placeholder="یک یا دو جمله" onChange={(e) => set({ excerpt: e.target.value })} /><small>همین متن زیر کارت مقاله دیده می‌شود.</small></label>
+        <label className="f">آدرس در لینک<input className="in" dir="ltr" value={form.slug} placeholder="مثلاً: rebar-price" onChange={(e) => set({ slug: e.target.value })} /><small>فقط حروف انگلیسی کوچک، عدد و خط‌تیره؛ خالی بگذارید تا خودکار ساخته شود. آدرس سایت: /news/{form.slug || '...'}</small></label>
       </div></section>
       <section className="card step"><b>۲</b><div>
         <h2 className="text-lg font-extrabold">عکس مقاله</h2>

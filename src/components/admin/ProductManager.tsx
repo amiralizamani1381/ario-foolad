@@ -27,8 +27,9 @@ function ProductCard({ product }: { product: Product }) {
       <img src={imageSrc(form.image, 'mobile')} alt={form.alt} className="aspect-[16/10] w-full rounded-[14px] object-cover" />
       <label className="f">نام محصول<input className="in" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value, alt: form.alt })} /></label>
       <label className="f">درباره‌ی محصول<textarea className="in" rows={3} value={form.info} onChange={(e) => setForm({ ...form, info: e.target.value })} /></label>
+      <label className="f">آدرس در لینک<input className="in" dir="ltr" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} /><small>فقط حروف انگلیسی کوچک، عدد و خط‌تیره. آدرس سایت: /products/{form.slug || '...'}</small></label>
       <div className="flex flex-wrap gap-2">
-        <button type="button" className="b p" disabled={busy} onClick={() => send('/api/admin/products', 'POST', form)}>ذخیره</button>
+        <button type="button" className="b p" disabled={busy} onClick={() => send('/api/admin/products', 'POST', { ...form, id: product.slug })}>ذخیره</button>
         <FilePick label="عوض‌کردن عکس" className="b" onFile={changeImage} />
         <Link className="b" href="/admin/prices">قیمت‌ها</Link>
         <button type="button" className="b d" onClick={() => confirm(`«${product.name}» با قیمت‌هایش حذف شود؟`) && send(`/api/admin/products?slug=${product.slug}`, 'DELETE', undefined, 'حذف شد')}>حذف</button>

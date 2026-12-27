@@ -13,3 +13,6 @@ export function todayJalali(): [number, number, number] {
 }
 
 export const phoneHref = (phone: string) => `tel:${phone.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[^0-9+]/g, '')}`;
+
+// آدرس خوانا برای لینک؛ فقط حروف لاتین، عدد و خط‌تیره (متن فارسی حذف می‌شود)
+export const slugify = (value: string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
