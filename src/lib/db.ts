@@ -12,8 +12,11 @@ let ready: Promise<Pool> | null = null;
 function db(): Promise<Pool> {
   ready ??= (async () => {
     const pool = mysql.createPool({
-      host: process.env.DB_HOST || 'localhost', user: process.env.DB_USER, password: process.env.DB_PASSWORD,
+      host: process.env.DB_HOST || 'localhost', port: Number(process.env.DB_PORT) || 3306,
+      user: process.env.DB_USER, password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME, charset: 'utf8mb4', connectionLimit: 4,
+      // اتصال روی همان سرور هاست است، نه شبکه‌ی عمومی؛ برای سازگاری با MySQL 8 لازم است
+      allowPublicKeyRetrieval: true,
     });
     // جدول‌ها بار اول خودکار ساخته می‌شوند
     await pool.query('CREATE TABLE IF NOT EXISTS documents (name VARCHAR(64) PRIMARY KEY, body LONGTEXT NOT NULL) CHARACTER SET utf8mb4');
