@@ -63,7 +63,6 @@ export function PriceList({ categories, names, only }: { categories: PriceCatego
           </>
         )}
       </div>
-      <p className="mt-3.5 text-xs text-(--muted)">قیمت‌ها و نام کارخانه‌ها نمونه‌اند و قیمت واقعی نیستند.</p>
     </div>
   );
 }
