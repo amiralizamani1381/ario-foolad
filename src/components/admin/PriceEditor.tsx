@@ -145,7 +145,7 @@ export function PriceEditor({ initial, products }: { initial: PriceCategory[]; p
         <button type="button" className="b p" onClick={() => setFactories((l) => [...l, { id: uid(), name: '', rows: [emptyRow()] }])}>+ کارخانه‌ی جدید</button>
       </section>
 
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="save-bar flex flex-wrap items-center gap-2.5">
         <button type="button" className="b p" disabled={busy} onClick={save}>{busy ? 'در حال ذخیره…' : 'ذخیره‌ی قیمت‌ها'}</button>
         <span className="text-[13px] text-(--muted)">تاریخ و درصد تغییر خودکار ثبت می‌شود.</span>
       </div>
