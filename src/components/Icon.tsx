@@ -22,6 +22,7 @@ const PATHS = {
   truck: '<path d="M14 16V6H3v10h2M14 9h4l3 4v3h-2M9 16h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
   medal: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  grip: '<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>',
 } as const;
 
 export type IconName = keyof typeof PATHS;

@@ -1,7 +1,9 @@
 /* ظاهر پنل مدیریت */
 @layer components{
 .plabels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.plabels button{padding:8px 20px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;color:var(--muted)}
+.plabels button{display:inline-flex;align-items:center;gap:6px;padding:8px 20px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;color:var(--muted)}
+.plabels button[draggable]{cursor:grab}.plabels button[draggable]:active{cursor:grabbing}
+.plabels button.drag-over{outline:2px dashed var(--primary);outline-offset:2px}
 .adm{display:flex;min-height:100vh;align-items:stretch}
 .side{width:250px;flex:none;border-left:1px solid var(--line);background:#0C0D10;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
 .side a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;font-size:15px;font-weight:600;color:var(--muted);transition:background-color .2s,color .2s}

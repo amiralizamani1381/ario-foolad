@@ -1,9 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Change } from '@/components/PriceList';
 import { Icon } from '@/components/Icon';
 import type { PriceCategory, Product } from '@/lib/types';
-import { faDigits, faDate } from '@/lib/utils';
+import { cn, faDigits, faDate } from '@/lib/utils';
 import { useSave } from './common';
 
 type Row = { id: string; grade: string; size: string; irr: string; usd: string; irrPrev: number; usdPrev: number; available: boolean; date?: [number, number, number] };
@@ -27,6 +27,24 @@ export function PriceEditor({ initial, products }: { initial: PriceCategory[]; p
   const active = products.find((p) => p.slug === tab) ?? products[0];
   const slug = active?.slug ?? '';
   const factories = data[slug] ?? [];
+
+  // ترتیب تب‌های دسته (همان ترتیب محصولات در سایت)
+  const [order, setOrder] = useState(() => products.map((p) => p.slug));
+  const dragFrom = useRef<number | null>(null);
+  const [dragOver, setDragOver] = useState<number | null>(null);
+  const bySlug = new Map(products.map((p) => [p.slug, p]));
+  const orderedProducts = order.map((s) => bySlug.get(s)).filter((p): p is Product => Boolean(p));
+  const moveTab = (to: number) => {
+    const from = dragFrom.current;
+    dragFrom.current = null;
+    setDragOver(null);
+    if (from === null || from === to) return;
+    const next = [...order];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    setOrder(next);
+    void send('/api/admin/products', 'PUT', { order: next }, '');
+  };
 
   const setFactories = (change: (list: Fac[]) => Fac[]) => setData((all) => ({ ...all, [slug]: change(all[slug] ?? []) }));
   const setRows = (facId: string, change: (rows: Row[]) => Row[]) => setFactories((list) => list.map((f) => (f.id === facId ? { ...f, rows: change(f.rows) } : f)));
@@ -95,9 +113,20 @@ export function PriceEditor({ initial, products }: { initial: PriceCategory[]; p
       </section>
 
       <div className="plabels !mb-0">
-        {products.map((p) => <button key={p.slug} type="button" aria-pressed={p.slug === slug} className={p.slug === slug ? 'on' : ''} onClick={() => setTab(p.slug)}>{p.name}</button>)}
+        {orderedProducts.map((p, i) => (
+          <button key={p.slug} type="button" aria-pressed={p.slug === slug} draggable
+            className={cn(p.slug === slug && 'on', dragOver === i && 'drag-over')}
+            onClick={() => setTab(p.slug)}
+            onDragStart={(e) => { dragFrom.current = i; e.dataTransfer.effectAllowed = 'move'; }}
+            onDragOver={(e) => { e.preventDefault(); setDragOver(i); }}
+            onDragLeave={() => setDragOver((d) => (d === i ? null : d))}
+            onDrop={() => moveTab(i)}
+            onDragEnd={() => setDragOver(null)}
+          ><Icon name="grip" size={14} className="opacity-50" />{p.name}</button>
+        ))}
         <button type="button" onClick={addCategory}>+ دسته‌ی جدید</button>
       </div>
+      <p className="-mt-2.5 text-xs text-(--muted)">ترتیب تب‌ها را می‌توانید بکشید و جابه‌جا کنید؛ همان ترتیب در سایت دیده می‌شود.</p>
 
       <section className="card">
         <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2.5">

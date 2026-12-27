@@ -32,6 +32,20 @@ export async function POST(request: Request) {
   });
 }
 
+// ترتیب نمایش محصولات در سایت و تب‌های لیست قیمت
+export async function PUT(request: Request) {
+  return guarded('products', async () => {
+    const { order } = (await request.json()) as { order?: unknown };
+    if (!Array.isArray(order)) return fail('ترتیب نامعتبر است.');
+    const list = await getProducts();
+    const bySlug = new Map(list.map((p) => [p.slug, p]));
+    const next = order.filter((s): s is string => typeof s === 'string' && bySlug.has(s)).map((s) => bySlug.get(s)!);
+    for (const p of list) if (!next.includes(p)) next.push(p); // محصولی که در لیست ترتیب نیامده، گم نشود
+    await saveDoc('products', next);
+    return Response.json(next);
+  });
+}
+
 export async function DELETE(request: Request) {
   return guarded('products', async () => {
     const slug = new URL(request.url).searchParams.get('slug');
