@@ -9,7 +9,9 @@ const config: NextConfig = {
     { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
     { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   ] }],
-  images: { qualities: [50, 75], formats: ['image/avif', 'image/webp'] },
+  // کش ۳۰ روزه‌ی نسخه‌های ریسایزشده؛ یعنی سرور کمتر مجبور به ریسایز دوباره شود
+  // (کمتر از ۱ سال، چون عکس‌های ثابت سایت گاهی با آپدیت کد عوض می‌شوند)
+  images: { qualities: [50, 75], formats: ['image/avif', 'image/webp'], minimumCacheTTL: 2592000 },
   devIndicators: false,
   outputFileTracingRoot: __dirname,
   // استایل داخل صفحه می‌آید تا چیزی جلوی نمایش را نگیرد
